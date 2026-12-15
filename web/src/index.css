@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Warm coffee-house palette — espresso, cream, sand, caramel */
+:root {
+  --background: #efe5d7;
+  --foreground: #372315;
+  --card: #f8f0e4;
+  --card-foreground: #372315;
+  --popover: #f8f0e4;
+  --popover-foreground: #372315;
+  --primary: #3b2415;
+  --primary-foreground: #fbf3e7;
+  --secondary: #955c27;
+  --secondary-foreground: #fff6ea;
+  --muted: #e5d8c7;
+  --muted-foreground: #78624d;
+  --accent: #d9a15b;
+  --accent-foreground: #372315;
+  --destructive: #a33a2b;
+  --destructive-foreground: #fff6ea;
+  --border: #d9c9b5;
+  --input: #d9c9b5;
+  --ring: #a2682f;
+  --chart-1: #3b2415;
+  --chart-2: #d9a15b;
+  --chart-3: #b7793f;
+  --chart-4: #8c5a32;
+  --chart-5: #c98b4b;
+  --radius: 1.25rem;
+  --sidebar: #f8f0e4;
+  --sidebar-foreground: #372315;
+  --sidebar-primary: #3b2415;
+  --sidebar-primary-foreground: #fbf3e7;
+  --sidebar-accent: #e5d8c7;
+  --sidebar-accent-foreground: #372315;
+  --sidebar-border: #d9c9b5;
+  --sidebar-ring: #a2682f;
+}
+
+.dark {
+  --background: #1d130c;
+  --foreground: #f3e7d6;
+  --card: #2a1c12;
+  --card-foreground: #f3e7d6;
+  --popover: #2a1c12;
+  --popover-foreground: #f3e7d6;
+  --primary: #e6d2b8;
+  --primary-foreground: #2a1c12;
+  --secondary: #d9a15b;
+  --secondary-foreground: #2a1c12;
+  --muted: #3a281b;
+  --muted-foreground: #c3b09a;
+  --accent: #d9a15b;
+  --accent-foreground: #2a1c12;
+  --destructive: #d46a57;
+  --destructive-foreground: #2a1c12;
+  --border: #4a3524;
+  --input: #4a3524;
+  --ring: #d9a15b;
+  --chart-1: #e6d2b8;
+  --chart-2: #d9a15b;
+  --chart-3: #b7793f;
+  --chart-4: #8c5a32;
+  --chart-5: #c98b4b;
+  --sidebar: #2a1c12;
+  --sidebar-foreground: #f3e7d6;
+  --sidebar-primary: #e6d2b8;
+  --sidebar-primary-foreground: #2a1c12;
+  --sidebar-accent: #3a281b;
+  --sidebar-accent-foreground: #f3e7d6;
+  --sidebar-border: #4a3524;
+  --sidebar-ring: #d9a15b;
+}
+
+@theme inline {
+  --font-sans: "Satoshi", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Satoshi", "Manrope", ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-michroma: "Michroma", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-cream: #fbf4e9;
+  --color-sand: #e7d8c5;
+  --color-caramel: #d9a15b;
+  --color-espresso: #3b2415;
+  --color-mocha: #7a5a3e;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 18px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-soft: 0 30px 70px -40px rgba(59, 36, 21, 0.45);
+  --shadow-float: 0 24px 50px -28px rgba(59, 36, 21, 0.38);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-color: #b9ac9b;
+    background-image:
+      radial-gradient(70% 55% at 18% 0%, #f7efe3 0%, transparent 62%),
+      radial-gradient(55% 45% at 86% 14%, #e4d3be 0%, transparent 66%),
+      radial-gradient(60% 60% at 50% 100%, #b3a490 0%, transparent 72%),
+      linear-gradient(160deg, #d8ccbd 0%, #b4a695 100%);
+    background-attachment: fixed;
+  }
+  /* Fine paper grain over the whole page, like the reference composition. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: #d9a15b;
+    color: #372315;
+  }
+}
+
+/* The inset rounded canvas from the reference, floating over a blurred backdrop. */
+.app-frame {
+  position: relative;
+  margin: 1.5rem auto;
+  max-width: 1440px;
+  min-height: calc(100vh - 3rem);
+  overflow: hidden;
+  border-radius: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background:
+    radial-gradient(48% 36% at 82% 7%, rgba(217, 161, 91, 0.24), transparent 70%),
+    radial-gradient(42% 38% at 8% 22%, rgba(255, 255, 255, 0.5), transparent 72%),
+    radial-gradient(60% 45% at 48% 102%, rgba(156, 108, 60, 0.16), transparent 75%),
+    linear-gradient(180deg, #f7efe3 0%, #f1e5d4 45%, #eadcc9 100%);
+  box-shadow:
+    0 50px 120px -55px rgba(44, 28, 15, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .app-frame {
+    margin: 0;
+    min-height: 100vh;
+    border-radius: 0;
+    border: 0;
+  }
+}
+
+/* Marquee animation for skills ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 24s linear infinite;
+}
+
+/* Rotate animation for hire badge */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none;
+  }
+}

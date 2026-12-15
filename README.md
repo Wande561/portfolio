@@ -14,13 +14,15 @@ Browser ──> React SPA (Vite, Tailwind CSS) ──/api──> Go API (Chi) �
 | Frontend   | React 19, TypeScript, Vite          |
 | Styling    | Tailwind CSS v4, shadcn-style UI    |
 | Database   | PostgreSQL 16                       |
-| Deployment | Docker Compose (nginx + Go + Postgres) |
+| Deployment | Vercel or Docker Compose              |
 
 ## Project layout
 
 ```
 backend/
   cmd/api/main.go                  # entrypoint: config, DB, migrations, server
+  cmd/migrate/main.go              # one-off migration runner for hosted databases
+  runtime/runtime.go               # serverless API initialization
   internal/config/                 # environment configuration
   internal/database/               # pgx pool + embedded SQL migrations
   internal/httpapi/                # router, handlers, validation, static SPA serving
@@ -238,8 +240,25 @@ and `Secure` when `APP_ENV=production`. Login attempts are rate limited.
 - Set `DATABASE_URL` from your platform's secret store; do not ship the dev
   credentials used in `docker-compose.yml`.
 - The API sets sensible timeouts and shuts down gracefully on `SIGINT`/`SIGTERM`.
-- Migrations are embedded in the binary and applied at startup, so a new deploy
-  only needs the API restarted.
+- Docker deployments apply embedded migrations when the API starts. Hosted
+  deployments should apply migrations before publishing the new API version.
+
+### Vercel
+
+The repository root is the Vercel project root. `vercel.json` builds the Vite
+app from `web/`, serves its static assets, and routes `/api/*` to the Go
+Function. The API function runs in Frankfurt alongside the production Neon
+database.
+
+After pulling the Vercel Production environment, apply database migrations
+from the `backend/` directory before deploying:
+
+```bash
+VERCEL_ENV_FILE=../.vercel/.env.production.local go run ./cmd/migrate
+```
+
+The public site works without admin credentials. Admin login stays disabled
+until a production `ADMIN_PASSWORD_HASH` is configured.
 
 ## Migration note
 

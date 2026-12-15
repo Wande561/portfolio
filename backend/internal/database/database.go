@@ -10,12 +10,21 @@ import (
 
 // Connect opens a pgx connection pool and verifies it is reachable.
 func Connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
+	return connect(ctx, url, 10, 1)
+}
+
+// ConnectServerless uses a small pool for short-lived function instances.
+func ConnectServerless(ctx context.Context, url string) (*pgxpool.Pool, error) {
+	return connect(ctx, url, 2, 0)
+}
+
+func connect(ctx context.Context, url string, maxConns, minConns int32) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(url)
 	if err != nil {
 		return nil, fmt.Errorf("parse database url: %w", err)
 	}
-	cfg.MaxConns = 10
-	cfg.MinConns = 1
+	cfg.MaxConns = maxConns
+	cfg.MinConns = minConns
 	cfg.MaxConnLifetime = time.Hour
 	cfg.MaxConnIdleTime = 15 * time.Minute
 

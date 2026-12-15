@@ -237,30 +237,23 @@ function AtlasveldCaseStudy({ project }: { project: Project }) {
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {[
             [
-              "1",
               "Discover and compare",
               "Search published listings by keyword, category and service area. Open the listing and the provider profile to see work photos, an example price range and reviews from past clients.",
             ],
             [
-              "2",
               "Request a quote",
               "The client describes the job, adds the location and a preferred appointment time in South African time, and can attach up to three reference photos.",
             ],
             [
-              "3",
               "Agree terms in versions",
               "The provider replies with itemised fees, a proposed appointment, duration, notes and an expiry date. The client can accept, decline or request changes, and every revision keeps the earlier versions. A quote can require a 25 percent deposit with bank details included; the booking is only created after the provider confirms the EFT landed and the slot is still free.",
             ],
             [
-              "4",
               "Do the work, then close the loop",
               "Each booking gets a private message thread and in app notifications. The job is marked complete only after both people confirm it, each side can rate the other once, and the provider records the amount and method of payment on the completed booking.",
             ],
-          ].map(([step, title, body]) => (
-            <div key={step} className="rounded-[1.5rem] border border-white/60 bg-cream/75 p-6 shadow-sm">
-              <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
-                {step}
-              </span>
+          ].map(([title, body]) => (
+            <div key={title} className="rounded-[1.5rem] border border-white/60 bg-cream/75 p-6 shadow-sm">
               <h3 className="mb-2.5 text-base font-bold text-foreground">{title}</h3>
               <p className="text-sm leading-7 text-muted-foreground">{body}</p>
             </div>
@@ -740,30 +733,23 @@ function EngageCaseStudy({ project }: { project: Project }) {
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {[
             [
-              "1",
               "Start with your people",
               "Profiles are found by username or display name, public profile pages stay quiet and by design, and privacy settings and blocking keep the circle yours.",
             ],
             [
-              "2",
               "Give the crew a home",
               "Each Crew holds plans with RSVPs, a shared Pot for contributions and expenses, a Reel of photos and notes, a bucket list, polls, milestones, traditions and a crew chat.",
             ],
             [
-              "3",
               "Pass the Aux every day",
               "One member per day, in rotation, posts one song. Everyone reacts, the week builds a playlist, and the month becomes the crew Soundtrack of Us.",
             ],
             [
-              "4",
               "Keep money calm",
               "The Wallet tracks income and expenses by category, monthly budgets, savings goals, subscriptions and registered bills, with upcoming bills surfaced before they are due. It is a planner, not a bank.",
             ],
-          ].map(([step, title, body]) => (
-            <div key={step} className="rounded-[1.5rem] border border-white/60 bg-cream/75 p-6 shadow-sm">
-              <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
-                {step}
-              </span>
+          ].map(([title, body]) => (
+            <div key={title} className="rounded-[1.5rem] border border-white/60 bg-cream/75 p-6 shadow-sm">
               <h3 className="mb-2.5 text-base font-bold text-foreground">{title}</h3>
               <p className="text-sm leading-7 text-muted-foreground">{body}</p>
             </div>
